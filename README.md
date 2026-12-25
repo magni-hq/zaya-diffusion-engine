@@ -90,7 +90,7 @@ The server has no authentication, so the port above is published on this machine
 
 ### The trained drafter
 
-The weights file is not published yet; its address will be added here. Everything else in this README works without it.
+The weights are at [Cynoder/ZAYA1.5-8B-Diffusion-drafter](https://huggingface.co/Cynoder/ZAYA1.5-8B-Diffusion-drafter). Everything else in this README works without them.
 
 By default the engine drafts with the model's own weights. `--drafter FILE`, together with `--batched`, replaces the drafting part with
 constants we trained. The 8 canvas rows of a pass then only go through the second half of the model's 40 layers, which
@@ -99,7 +99,8 @@ the output distribution. No benchmark prompt was used to train it, though we did
 model's own weights.
 
 ```bash
-python3 -m engine.server --model-dir "$MODEL" --batched --drafter drafter_cv_d1_l20.pt
+DRAFTER=$(python3 -c "from huggingface_hub import hf_hub_download as d; print(d('Cynoder/ZAYA1.5-8B-Diffusion-drafter', 'drafter_cv_d1_l20.pt'))")
+python3 -m engine.server --model-dir "$MODEL" --batched --drafter "$DRAFTER"
 ```
 
 It pays off with many requests at once: 28,517 tok/s against 26,145 at 128, and 17,284 against 16,254 at 32. At 8 requests it makes
