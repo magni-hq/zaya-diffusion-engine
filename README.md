@@ -1,5 +1,9 @@
 # zaya-diffusion-engine
 
+**Measurement scope**
+
+The tests below measure the local implementation and published references. A customer result requires an eligible native Zyphra runtime with matching diffusion settings and output accounting. Record the optional trained drafter separately.
+
 An inference engine for [Zyphra/ZAYA1.5-8B-Diffusion](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion) on one NVIDIA
 B200, for one request at a time or up to 128 at once.
 
@@ -238,3 +242,7 @@ dataset accepted on Hugging Face. Without them `prepare` still works and the run
 
 [Apache-2.0](LICENSE). `engine/kernels/bcca_sf.py` and `engine/kernels/btail_cute.py` are derived from vLLM's ZAYA kernels, also under
 Apache-2.0. The model is Zyphra's, also under Apache-2.0. Not affiliated with Zyphra or NVIDIA.
+
+## CPU verification
+
+In a Python 3.12 environment, run `python -m pip install -r requirements-test.txt` and `python -m pytest -q tests`. The statistical checks include a deliberately incorrect acceptance rule as a negative control. These tests do not measure deployment throughput.

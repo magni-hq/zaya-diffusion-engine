@@ -1,0 +1,5 @@
+# CPU statistical and request checks, Python 3.12 on Linux
+numpy
+pytest
+scipy
+torch
